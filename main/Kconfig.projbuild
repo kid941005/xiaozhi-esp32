@@ -2,7 +2,7 @@ menu "Xiaozhi Assistant"
 
 config OTA_URL
     string "Default OTA URL"
-    default "https://api.tenclass.net/xiaozhi/ota/"
+    default "https://xiaozhiweb.hqgg.top:59826/xiaozhi/ota/"
     help
         The application will access this URL to check for new firmwares and server address.
 
@@ -918,6 +918,13 @@ choice DISPLAY_ESP32S3_CAM_XXXX
     config BSP_LCD_SIZE_1_83INCH
         bool "1.83inch Touch LCD Module"
 endchoice
+
+config WAVESHARE_NAS_TF_MUSIC
+    bool "Enable NAS MP3 music tools"
+    depends on BOARD_TYPE_WAVESHARE_ESP32_S3_AUDIO_BOARD || BOARD_TYPE_BREAD_COMPACT_WIFI
+    default n
+    help
+        Network MP3 playback. TF library is only built for boards with an SD slot.
 
 choice DISPLAY_ESP32S3_AUDIO_BOARD
     depends on BOARD_TYPE_WAVESHARE_ESP32_S3_AUDIO_BOARD
